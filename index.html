@@ -456,7 +456,7 @@ document.getElementById('btnXlsx').onclick=async()=>{
     const L=LAST,wb=new ExcelJS.Workbook();wb.creator='Mô hình BIM sân Pickleball';
     const ws=wb.addWorksheet('Tiến độ',{views:[{state:'frozen',xSplit:6,ySplit:6}],pageSetup:{orientation:'landscape',paperSize:8,fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.3,right:.3,top:.4,bottom:.4,header:.2,footer:.2}}});
     const FONT={name:'Arial',size:10};const thin={style:'thin',color:{argb:'FFBFBFBF'}};const B={top:thin,left:thin,bottom:thin,right:thin};
-    const argb=h=>'FF'+h.replace('#','').toUpperCase();
+    const argb=h=>'FF'+String(h||'#999999').replace('#','').toUpperCase();
     const weeks=[];for(let d=L.T0;d<L.T1;d=add(d,7))weeks.push(d);
     const NC=6+weeks.length;
     ws.getCell(1,1).value='TIẾN ĐỘ THI CÔNG DỰ KIẾN – SÂN PICKLEBALL';ws.getCell(1,1).font={name:'Arial',size:14,bold:true};
@@ -481,7 +481,7 @@ document.getElementById('btnXlsx').onclick=async()=>{
     if(L.hols.length){grp('NGÀY NGHỈ (không thi công)');for(const h of L.hols)row(h[0],h[1],h[2],null,'FFF4A6A8',false,'');}
     for(const p of PLAN){
       if(p.g){grp(p.name);n=0;continue;}
-      n++;row(p.name,p.s,p.e,p.type==='m'?(L.T>=p.s?1:0):pct(p,L.T),p.type==='w'?'FF9AA8B6':argb(C[p.color]),p.type==='m',n);
+      n++;row(p.name,p.s,p.e,p.type==='m'?(L.T>=p.s?1:0):pct(p,L.T),p.type==='m'?null:(p.type==='w'?'FF9AA8B6':argb(C[p.color]||'#999999')),p.type==='m',n);
     }
     r++;ws.getCell(r,2).value='Ghi chú: Bảo dưỡng bê tông ≥ 28 ngày trước khi sơn. PA2 (mái vòm): gia công thép tại xưởng từ đầu, móng cột mái làm trước khi đắp nền, lợp tôn xong trước khi sơn mặt sân.';ws.getCell(r,2).font={...FONT,italic:true,size:9};
     // today marker column
