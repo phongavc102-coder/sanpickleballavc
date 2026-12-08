@@ -2,7 +2,15 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d141c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pickleball">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Mô hình 3D – Phương án bổ sung sân Pickleball</title>
 <style>
 :root{--bg:rgba(17,24,33,.86);--bd:rgba(255,255,255,.10);--tx:#e8edf3;--mu:#93a1b1;--ac:#ff9a1f;--ex:#7fb3d5;}
@@ -19,8 +27,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d141c;font-family:"S
 .tbtn{background:rgba(255,255,255,.06);border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:7px 11px;font-size:12.5px;cursor:pointer;white-space:nowrap}
 .tbtn:hover{background:rgba(255,255,255,.12)}
 .tbtn.on{background:var(--ac);border-color:var(--ac);color:#111;font-weight:600}
-#left{top:76px;left:12px;width:250px;bottom:52px;overflow:auto;padding:12px}
-#right{top:76px;right:12px;width:300px;bottom:52px;overflow:auto;padding:12px}
+#left{top:var(--top,76px);left:12px;width:250px;bottom:52px;overflow:auto;padding:12px}
+#right{top:var(--top,76px);right:12px;width:300px;bottom:52px;overflow:auto;padding:12px}
 .sec{margin-bottom:14px}
 .sec h3{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--mu);margin:0 0 8px;font-weight:600}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -50,16 +58,44 @@ td:first-child{color:var(--mu);width:38%}
 .lbl small{display:block;font-weight:400;font-size:10.5px;color:#c6d0da}
 .dim{font-size:11.5px;font-weight:700;color:#ffb347;background:rgba(0,0,0,.62);padding:2px 6px;border-radius:4px;white-space:nowrap}
 .meas{font-size:12.5px;font-weight:700;color:#111;background:#ffe14d;padding:3px 8px;border-radius:4px;white-space:nowrap}
-#loader{position:fixed;inset:76px 0 0 0;background:#0d141c;display:grid;place-items:center;z-index:7;font-size:14px;color:var(--mu);text-align:center;padding:20px}
+#loader{position:fixed;inset:var(--top,76px) 0 0 0;background:#0d141c;display:grid;place-items:center;z-index:7;font-size:14px;color:var(--mu);text-align:center;padding:20px}
 #loader .spin{width:42px;height:42px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--ac);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 14px}
 @keyframes sp{to{transform:rotate(360deg)}}
 #mtoggle{display:none}
 @media (max-width:900px){
-  #left,#right{display:none;width:auto;left:12px;right:12px;top:76px;bottom:auto;max-height:55vh}
+  #left,#right{display:none;width:auto;left:12px;right:12px;top:var(--top,76px);bottom:auto;max-height:55vh}
   #left.show,#right.show{display:block}
   #topbar .sub{display:none}
   #mtoggle{display:flex;gap:6px}
   #status .hint{display:none}
+}
+
+/* ---- mobile / PWA ---- */
+html,body{overscroll-behavior:none}
+#bInstall{display:none;background:#1f7a46;border-color:#1f7a46}
+@media (max-width:760px){
+  #topbar{height:auto;flex-wrap:wrap;padding:8px 10px;gap:8px;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px}
+  #topbar .logo{width:26px;height:26px;font-size:12px}
+  #topbar>div:nth-child(2){flex:1;min-width:0}
+  #topbar h1{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #topbar .sp{display:none}
+  #mainTabs{order:10;width:100%;justify-content:space-between}
+  #mainTabs button{flex:1;padding:7px 4px;font-size:12px}
+  #mtoggle{order:11;width:100%}
+  #mtoggle .tbtn{flex:1}
+  #bShot{display:none}
+  #bRot{padding:7px 9px;font-size:0}#bRot::before{content:'⟳';font-size:15px}
+  #bInstall{padding:7px 9px}
+  #left,#right,.page{left:8px!important;right:8px!important}
+  .page{padding:12px;bottom:calc(46px + env(safe-area-inset-bottom))}
+  #status{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));height:30px;gap:10px;font-size:11px}
+  #status #sel{display:none}
+  .lbl{font-size:10.5px;padding:3px 6px}.dim{font-size:10px}
+  .page h2{font-size:16px}
+  .cards .card{flex:1 1 calc(50% - 10px);min-width:0!important;padding:8px 10px}.card .v{font-size:15px}.card .k{font-size:10px}
+  .ctrl{gap:8px}.ctrl label{flex:1;min-width:140px}
+  .est table{display:block;overflow-x:auto;white-space:nowrap}
+  .est td:nth-child(2){white-space:normal;min-width:220px}
 }
 </style>
 <script type="importmap">
@@ -82,6 +118,7 @@ td:first-child{color:var(--mu);width:38%}
   <div class="sp"></div>
   <div class="tabs" id="mainTabs"><button data-p="model" class="on">🏟 Mô hình 3D</button><button data-p="schedule">📅 Tiến độ</button><button data-p="estimate">💰 Dự toán</button></div>
   <div id="mtoggle"><button class="tbtn" id="bL">☰ Công cụ</button><button class="tbtn" id="bR">ⓘ Thuộc tính</button></div>
+  <button class="tbtn" id="bInstall">📲 Cài app</button>
   <button class="tbtn" id="bRot">⟳ Xoay 360°</button>
   <button class="tbtn" id="bShot">📷 Chụp ảnh</button>
 </div>
@@ -178,7 +215,7 @@ td:first-child{color:var(--mu);width:38%}
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:9px;padding:3px}
 .tabs button{background:none;border:0;color:var(--tx);padding:6px 12px;border-radius:7px;font-size:12.5px;cursor:pointer;white-space:nowrap}
 .tabs button.on{background:var(--ac);color:#111;font-weight:600}
-.page{position:fixed;top:76px;left:12px;right:12px;bottom:52px;overflow:auto;display:none;z-index:8;background:rgba(13,20,28,.97);border:1px solid var(--bd);border-radius:12px;padding:18px 20px}
+.page{position:fixed;top:var(--top,76px);left:12px;right:12px;bottom:52px;overflow:auto;display:none;z-index:8;background:rgba(13,20,28,.97);border:1px solid var(--bd);border-radius:12px;padding:18px 20px}
 .page.show{display:block}
 .page h2{font-size:18px;margin:0 0 4px}
 .page .lead{color:var(--mu);font-size:12.5px;margin-bottom:14px}
@@ -1168,6 +1205,22 @@ function loop(now){
 }
 requestAnimationFrame(loop);
 document.getElementById('loader').style.display='none';
+</script>
+<script>
+// ---- PWA: service worker, install, layout offset ----
+(function(){
+  function fitTop(){const t=document.getElementById('topbar');if(t)document.documentElement.style.setProperty('--top',(t.getBoundingClientRect().bottom+10)+'px');}
+  addEventListener('resize',fitTop);addEventListener('orientationchange',()=>setTimeout(fitTop,300));fitTop();setTimeout(fitTop,500);
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  const b=document.getElementById('bInstall');let ev=null;
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.style.display='inline-block';fitTop();});
+  if(ios&&!standalone){b.style.display='inline-block';fitTop();}
+  b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null;b.style.display='none';fitTop();}
+    else alert('Cài trên iPhone/iPad: mở trang bằng Safari → bấm nút Chia sẻ (ô vuông có mũi tên) → chọn "Thêm vào MH chính" (Add to Home Screen).');};
+  addEventListener('appinstalled',()=>{b.style.display='none';fitTop();});
+})();
 </script>
 </body>
 </html>
